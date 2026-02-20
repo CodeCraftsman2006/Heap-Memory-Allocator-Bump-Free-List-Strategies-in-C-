@@ -1,0 +1,46 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
+#include "bump.h"
+
+#define MEMORY_SIZE 4096
+
+
+// do not remove or modify this function
+// cur - pointer to the next available free blockf
+// size - size of the memory array 
+void mmap(size_t cur, size_t size) {
+    size_t free_space = size - cur;
+
+    printf("\n");
+
+    if (cur > 0) {
+        printf("%5d +---------------+\n", 0);
+        printf("       | USED          |\n");
+        printf("       | %-10zu B |\n", cur);
+    }
+
+    if (free_space > 0) {
+        printf("%5zu +---------------+ <-- cur\n", cur);
+        printf("       | FREE          |\n");
+        printf("       | %-10zu B |\n", free_space);
+    }
+
+    printf("%5zu +---------------+\n", size);
+
+    printf("\n");
+    printf("Summary: %zu used, %zu free\n", cur, free_space);
+    printf("\n");
+}
+
+
+int main(int argc, char *argv[]) {
+    if (argc < 2) {
+        printf("Usage: %s <input.txt>\n", argv[0]);
+        return 1;
+    }
+
+// your solution goes here
+    return 0;
+}
