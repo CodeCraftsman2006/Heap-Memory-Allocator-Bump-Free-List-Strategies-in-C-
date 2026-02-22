@@ -35,6 +35,35 @@ void mmap(size_t cur, size_t size) {
 }
 
 
+size_t align8(size_t n) {
+    return (n + 7) & ~7;
+}
+
+void process_file(FILE *fp) {
+    size_t cur = 0;
+    char cmd[20];
+    size_t num;
+
+    while (fscanf(fp, "%s", cmd) != EOF) {
+
+        if (strcmp(cmd, "allocate") == 0) {
+            fscanf(fp, "%zu", &num);
+            num = align8(num);
+
+            if (cur + num <= MEMORY_SIZE) {
+                cur += num;
+            }
+
+        } else if (strcmp(cmd, "deallocate") == 0) {
+            cur = 0;
+
+        } else if (strcmp(cmd, "mmap") == 0) {
+            mmap(cur, MEMORY_SIZE);
+        }
+    }
+}
+
+
 int main(int argc, char *argv[]) {
     if (argc < 2) {
         printf("Usage: %s <input.txt>\n", argv[0]);
@@ -42,5 +71,11 @@ int main(int argc, char *argv[]) {
     }
 
 // your solution goes here
+    FILE *fp = fopen(argv[1], "r");
+    if (!fp) return 1;
+
+    process_file(fp);
+    fclose(fp);
+
     return 0;
 }

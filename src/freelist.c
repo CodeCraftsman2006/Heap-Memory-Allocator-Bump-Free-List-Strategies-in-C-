@@ -5,7 +5,25 @@
 #include <ctype.h>
 #include "freelist.h"
 
-#define MEMORY_SIZE  65535
+#define MEMORY_SIZE 65535
+#define HEADER_SIZE (4 * sizeof(uint16_t))
+#define NULL_PTR UINT16_MAX
+
+uint8_t memory[MEMORY_SIZE];
+
+typedef struct {
+    uint16_t prev;
+    uint16_t next;
+    uint16_t size;
+    uint16_t used;
+} header_t;
+
+uint16_t alloc_table[10000];
+uint16_t alloc_count = 0;
+
+header_t *get_header(uint16_t addr) {
+    return (header_t *)(memory + addr);
+}
 
 // DO NOT REMOVE OR MODIFY THIS FUNCTION
 // memory points to the beginning of the memory array
@@ -86,8 +104,197 @@ void usage() {
     printf("  mmap               show memory map\n");
 }
 
-int main(int argc, char *argv[]) {
 
-    // your solution goes here
+
+uint16_t align8(uint16_t n) {
+    return (n + 7) & ~7;
+}
+//selecting block()
+uint16_t select_block(uint16_t needed, char strategy) {
+
+    uint16_t cur = 0;
+    uint16_t best = NULL_PTR;
+
+    while (cur != NULL_PTR) {
+        header_t *h = get_header(cur);
+
+        if (!h->used && h->size >= needed) {
+
+            if (strategy == 'f')
+                return cur;
+
+            if (strategy == 'b') {
+                if (best == NULL_PTR ||
+                    h->size < get_header(best)->size)
+                    best = cur;
+            }
+
+            if (strategy == 'w') {
+                if (best == NULL_PTR ||
+                    h->size > get_header(best)->size)
+                    best = cur;
+            }
+        }
+
+        cur = h->next;
+    }
+
+    return best;
+}
+
+//split_block()
+void split_block(uint16_t addr, uint16_t needed) {
+
+    header_t *h = get_header(addr);
+
+    if (h->size >= needed + HEADER_SIZE + 8) {
+
+        uint16_t new_addr = addr + needed;
+        header_t *new_block = get_header(new_addr);
+
+        new_block->size = h->size - needed;
+        new_block->used = 0;
+
+        new_block->prev = addr;
+        new_block->next = h->next;
+
+        if (h->next != NULL_PTR)
+            get_header(h->next)->prev = new_addr;
+
+        h->next = new_addr;
+        h->size = needed;
+    }
+}
+
+
+
+//coalesce() block()
+void coalesce(uint16_t addr) {
+
+    header_t *h = get_header(addr);
+
+    // merge with next
+    if (h->next != NULL_PTR) {
+        header_t *next = get_header(h->next);
+
+        if (!next->used) {
+            h->size += next->size;
+            h->next = next->next;
+
+            if (next->next != NULL_PTR)
+                get_header(next->next)->prev = addr;
+        }
+    }
+
+    // mergin with da prev
+    if (h->prev != NULL_PTR) {
+        header_t *prev = get_header(h->prev);
+
+        if (!prev->used) {
+            prev->size += h->size;
+            prev->next = h->next;
+
+            if (h->next != NULL_PTR)//i pray
+                get_header(h->next)->prev = h->prev;
+        }
+    }
+}
+
+
+//allocate() block:
+void allocate(uint16_t size, char strategy) {
+
+    size = align8(size);
+    uint16_t needed = size + HEADER_SIZE;
+
+    uint16_t addr = select_block(needed, strategy);
+
+    if (addr == NULL_PTR)
+        return;
+
+    split_block(addr, needed);
+
+    header_t *h = get_header(addr);
+    h->used = 1;
+
+    alloc_table[alloc_count++] = addr;
+}
+
+//deallocate() block:
+void deallocate(uint16_t id) {
+
+    if (id >= alloc_count)
+        return;
+
+    uint16_t addr = alloc_table[id];
+    header_t *h = get_header(addr);
+
+    if (!h->used)
+        return;
+
+    h->used = 0;
+    coalesce(addr);
+}
+
+//process_file() block:
+
+
+void process_file(FILE *fp, char strategy) {
+    char cmd[20];
+    uint16_t num;
+
+    while (fscanf(fp, "%s", cmd) != EOF) {
+
+        if (strcmp(cmd, "allocate") == 0) {
+            fscanf(fp, "%hu", &num);
+            allocate(num, strategy);
+
+        } else if (strcmp(cmd, "deallocate") == 0) {
+            fscanf(fp, "%hu", &num);
+            deallocate(num);
+
+        } else if (strcmp(cmd, "mmap") == 0) {
+            freelist_mmap(memory);
+        }
+    }
+}
+
+int main(int argc, char *argv[]) {
+    //your solution goes here
+    char strategy = 'f';
+    char *file = NULL;
+
+    if (argc == 2) {
+        file = argv[1];
+    }
+    else if (argc == 3) {
+        if (strcmp(argv[1], "-b") == 0) strategy = 'b';
+        else if (strcmp(argv[1], "-w") == 0) strategy = 'w';
+        else strategy = 'f';
+        file = argv[2];
+    }
+    else {
+        usage();
+        return 1;
+    }
+
+    FILE *fp = fopen(file, "r");
+    if (!fp) return 1;
+
+    // Initialize first block
+    header_t *h = (header_t *)memory;
+    h->prev = NULL_PTR;
+    h->next = NULL_PTR;
+    h->size = MEMORY_SIZE;
+    h->used = 0;
+
+    process_file(fp, strategy);
+
+    fclose(fp);
     return 0;
 }
+
+
+
+
+
