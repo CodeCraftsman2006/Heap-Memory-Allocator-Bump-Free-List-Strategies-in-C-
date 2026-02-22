@@ -49,6 +49,7 @@ void process_file(FILE *fp) {
         if (strcmp(cmd, "alloc") == 0) {
             fscanf(fp, "%zu", &num);
             size_t aligned = align8(num);
+            if (aligned < 8) aligned = 8;
 
             if (cur + aligned <= MEMORY_SIZE) {
                 cur += aligned;
@@ -83,4 +84,3 @@ int main(int argc, char *argv[]) {
 
     return 0;
 }
-

@@ -207,6 +207,7 @@ void allocate(uint16_t size, char strategy) {
 
     uint16_t original_size = size;
     size = align8(size);
+    if (size < 8) size = 8;
     uint16_t needed = size + HEADER_SIZE;
 
     uint16_t addr = select_block(needed, strategy);
