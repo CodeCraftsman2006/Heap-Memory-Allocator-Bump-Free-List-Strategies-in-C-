@@ -1,0 +1,1175 @@
+==================================================
+AUTOGRADER REPORT
+==================================================
+Student ID: rajvansh
+Assignment: A2
+
+Test 1	PASSED 2/2 points	bump: empty input
+Test 2	FAILED 0/2 points	bump: one allocation size of the array
+	Expected	: alloc 4096: OK ptr=4096
+
+    0 +---------------+
+       | USED          |
+       | 4096       B |
+ 4096 +---------------+
+
+Summary: 4096 used, 0 free
+	Got:		: 0 +---------------+ <-- cur
+       | FREE          |
+       | 4096       B |
+ 4096 +---------------+
+
+Summary: 0 used, 4096 free
+Test 3	FAILED 0/2 points	bump: only deallocation
+	Expected	: dealloc: OK
+dealloc: OK
+
+    0 +---------------+ <-- cur
+       | FREE          |
+       | 4096       B |
+ 4096 +---------------+
+
+Summary: 0 used, 4096 free
+	Got:		: 0 +---------------+ <-- cur
+       | FREE          |
+       | 4096       B |
+ 4096 +---------------+
+
+Summary: 0 used, 4096 free
+Test 4	FAILED 0/2 points	bump: failed allocation
+	Expected	: alloc 2000: OK ptr=2000
+alloc 2000: OK ptr=4000
+alloc 2000: FAILED ptr=4000
+
+    0 +---------------+
+       | USED          |
+       | 4000       B |
+ 4000 +---------------+ <-- cur
+       | FREE          |
+       | 96         B |
+ 4096 +---------------+
+
+Summary: 4000 used, 96 free
+	Got:		: 0 +---------------+ <-- cur
+       | FREE          |
+       | 4096       B |
+ 4096 +---------------+
+
+Summary: 0 used, 4096 free
+Test 5	FAILED 0/2 points	bump: stress test
+Test 6	FAILED 0/1 points	freelist: empty input
+	Expected	: Strategy: first-fit
+	Got:		: 
+Test 7	PASSED 1/1 points	freelist: no input
+	ERROR OUTPUT: 
+Test 8	PASSED 1/1 points	freelist: invalid strategy option
+	ERROR OUTPUT: 
+Test 9	FAILED 0/1 points	freelist: strategy option after the input file
+Test 10	FAILED 0/1 points	freelist first-fit: single allocation
+	Expected	: Strategy: first-fit
+alloc 100: OK id=0 data_ptr=8
+
+    0 +--------------------+
+      | Block 0   [USED]   |
+      | header:  8          |
+      | data:  104        |
+      | prev:  NULL        |
+      | next:  112        |
+  112 +--------------------+
+      | Block 1   [FREE]   |
+      | header:  8          |
+      | data:  65415      |
+      | prev:  0          |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 2 blocks, 112 used, 65423 free
+	Got:		: 0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+Test 11	FAILED 0/1 points	freelist first-fit: multiple allocations
+	Expected	: Strategy: first-fit
+alloc 100: OK id=0 data_ptr=8
+alloc 100: OK id=1 data_ptr=120
+alloc 100: OK id=2 data_ptr=232
+
+    0 +--------------------+
+      | Block 0   [USED]   |
+      | header:  8          |
+      | data:  104        |
+      | prev:  NULL        |
+      | next:  112        |
+  112 +--------------------+
+      | Block 1   [USED]   |
+      | header:  8          |
+      | data:  104        |
+      | prev:  0          |
+      | next:  224        |
+  224 +--------------------+
+      | Block 2   [USED]   |
+      | header:  8          |
+      | data:  104        |
+      | prev:  112        |
+      | next:  336        |
+  336 +--------------------+
+      | Block 3   [FREE]   |
+      | header:  8          |
+      | data:  65191      |
+      | prev:  224        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 4 blocks, 336 used, 65199 free
+	Got:		: 0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+Test 12	FAILED 0/1 points	freelist first-fit: 0 allocation
+	Expected	: Strategy: first-fit
+alloc 0: OK id=0 data_ptr=8
+
+    0 +--------------------+
+      | Block 0   [USED]   |
+      | header:  8          |
+      | data:  8          |
+      | prev:  NULL        |
+      | next:  16         |
+   16 +--------------------+
+      | Block 1   [FREE]   |
+      | header:  8          |
+      | data:  65511      |
+      | prev:  0          |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 2 blocks, 16 used, 65519 free
+	Got:		: 0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+Test 13	FAILED 0/1 points	freelist first-fit: allocate exactly available size
+	Expected	: Strategy: first-fit
+alloc 65512: OK id=0 data_ptr=8
+
+    0 +--------------------+
+      | Block 0   [USED]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 65535 used, 0 free
+	Got:		: 0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+Test 14	FAILED 0/1 points	freelist first-fit: fill heap then allocate more
+	Expected	: Strategy: first-fit
+alloc 65512: OK id=0 data_ptr=8
+alloc 100: FAILED
+
+    0 +--------------------+
+      | Block 0   [USED]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 65535 used, 0 free
+	Got:		: 0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+Test 15	FAILED 0/1 points	freelist first-fit: allocate then free
+	Expected	: Strategy: first-fit
+alloc 100: OK id=0 data_ptr=8
+dealloc 0: OK
+
+    0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+	Got:		: 0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+Test 16	FAILED 0/1 points	freelist first-fit: free non-existent pointer
+	Expected	: Strategy: first-fit
+dealloc 0: FAILED
+
+    0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+	Got:		: 0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+Test 17	FAILED 0/1 points	freelist first-fit: free same pointer twice
+	Expected	: Strategy: first-fit
+alloc 100: OK id=0 data_ptr=8
+dealloc 0: OK
+dealloc 0: FAILED
+
+    0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+	Got:		: 0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+Test 18	FAILED 0/1 points	freelist first-fit: free in allocation order
+	Expected	: Strategy: first-fit
+alloc 20: OK id=0 data_ptr=8
+alloc 20: OK id=1 data_ptr=40
+alloc 20: OK id=2 data_ptr=72
+dealloc 0: OK
+dealloc 1: OK
+dealloc 2: OK
+
+    0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+	Got:		: 0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+Test 19	FAILED 0/1 points	freelist first-fit: free in reverse order
+	Expected	: Strategy: first-fit
+alloc 100: OK id=0 data_ptr=8
+alloc 100: OK id=1 data_ptr=120
+alloc 100: OK id=2 data_ptr=232
+dealloc 2: OK
+dealloc 1: OK
+dealloc 0: OK
+
+    0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+	Got:		: 0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+Test 20	FAILED 0/1 points	freelist first-fit: free in random order
+	Expected	: Strategy: first-fit
+alloc 100: OK id=0 data_ptr=8
+alloc 100: OK id=1 data_ptr=120
+alloc 100: OK id=2 data_ptr=232
+alloc 100: OK id=3 data_ptr=344
+alloc 100: OK id=4 data_ptr=456
+dealloc 3: OK
+dealloc 0: OK
+dealloc 4: OK
+dealloc 2: OK
+dealloc 1: OK
+
+    0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+	Got:		: 0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+Test 21	FAILED 0/1 points	freelist first-fit: free odd then even
+	Expected	: Strategy: first-fit
+alloc 100: OK id=0 data_ptr=8
+alloc 100: OK id=1 data_ptr=120
+alloc 100: OK id=2 data_ptr=232
+alloc 100: OK id=3 data_ptr=344
+alloc 100: OK id=4 data_ptr=456
+alloc 100: OK id=5 data_ptr=568
+dealloc 1: OK
+dealloc 3: OK
+dealloc 5: OK
+dealloc 4: OK
+dealloc 2: OK
+dealloc 0: OK
+
+    0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+	Got:		: 0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+Test 22	FAILED 0/1 points	freelist: no splitting if remainder too small
+	Expected	: Strategy: first-fit
+alloc 100: OK id=0 data_ptr=8
+alloc 50: OK id=1 data_ptr=120
+alloc 100: OK id=2 data_ptr=184
+dealloc 0: OK
+alloc 80: OK id=3 data_ptr=8
+
+    0 +--------------------+
+      | Block 0   [USED]   |
+      | header:  8          |
+      | data:  80         |
+      | prev:  NULL        |
+      | next:  88         |
+   88 +--------------------+
+      | Block 1   [FREE]   |
+      | header:  8          |
+      | data:  16         |
+      | prev:  0          |
+      | next:  112        |
+  112 +--------------------+
+      | Block 2   [USED]   |
+      | header:  8          |
+      | data:  56         |
+      | prev:  88         |
+      | next:  176        |
+  176 +--------------------+
+      | Block 3   [USED]   |
+      | header:  8          |
+      | data:  104        |
+      | prev:  112        |
+      | next:  288        |
+  288 +--------------------+
+      | Block 4   [FREE]   |
+      | header:  8          |
+      | data:  65239      |
+      | prev:  176        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 5 blocks, 264 used, 65271 free
+	Got:		: 0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+Test 23	FAILED 0/1 points	freelist first-fit: first block fits
+	Expected	: Strategy: first-fit
+alloc 100: OK id=0 data_ptr=8
+alloc 200: OK id=1 data_ptr=120
+alloc 300: OK id=2 data_ptr=328
+alloc 400: OK id=3 data_ptr=640
+alloc 500: OK id=4 data_ptr=1048
+alloc 63900: OK id=5 data_ptr=1560
+dealloc 0: OK
+dealloc 2: OK
+alloc 50: OK id=6 data_ptr=8
+
+    0 +--------------------+
+      | Block 0   [USED]   |
+      | header:  8          |
+      | data:  56         |
+      | prev:  NULL        |
+      | next:  64         |
+   64 +--------------------+
+      | Block 1   [FREE]   |
+      | header:  8          |
+      | data:  40         |
+      | prev:  0          |
+      | next:  112        |
+  112 +--------------------+
+      | Block 2   [USED]   |
+      | header:  8          |
+      | data:  200        |
+      | prev:  64         |
+      | next:  320        |
+  320 +--------------------+
+      | Block 3   [FREE]   |
+      | header:  8          |
+      | data:  304        |
+      | prev:  112        |
+      | next:  632        |
+  632 +--------------------+
+      | Block 4   [USED]   |
+      | header:  8          |
+      | data:  400        |
+      | prev:  320        |
+      | next:  1040       |
+ 1040 +--------------------+
+      | Block 5   [USED]   |
+      | header:  8          |
+      | data:  504        |
+      | prev:  632        |
+      | next:  1552       |
+ 1552 +--------------------+
+      | Block 6   [USED]   |
+      | header:  8          |
+      | data:  63904      |
+      | prev:  1040       |
+      | next:  65464      |
+65464 +--------------------+
+      | Block 7   [FREE]   |
+      | header:  8          |
+      | data:  63         |
+      | prev:  1552       |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 8 blocks, 65104 used, 431 free
+	Got:		: 0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+Test 24	FAILED 0/1 points	freelist first-fit: first block too small
+	Expected	: Strategy: first-fit
+alloc 100: OK id=0 data_ptr=8
+alloc 200: OK id=1 data_ptr=120
+alloc 300: OK id=2 data_ptr=328
+alloc 400: OK id=3 data_ptr=640
+alloc 500: OK id=4 data_ptr=1048
+alloc 63900: OK id=5 data_ptr=1560
+dealloc 0: OK
+dealloc 2: OK
+alloc 200: OK id=6 data_ptr=328
+
+    0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  104        |
+      | prev:  NULL        |
+      | next:  112        |
+  112 +--------------------+
+      | Block 1   [USED]   |
+      | header:  8          |
+      | data:  200        |
+      | prev:  0          |
+      | next:  320        |
+  320 +--------------------+
+      | Block 2   [USED]   |
+      | header:  8          |
+      | data:  200        |
+      | prev:  112        |
+      | next:  528        |
+  528 +--------------------+
+      | Block 3   [FREE]   |
+      | header:  8          |
+      | data:  96         |
+      | prev:  320        |
+      | next:  632        |
+  632 +--------------------+
+      | Block 4   [USED]   |
+      | header:  8          |
+      | data:  400        |
+      | prev:  528        |
+      | next:  1040       |
+ 1040 +--------------------+
+      | Block 5   [USED]   |
+      | header:  8          |
+      | data:  504        |
+      | prev:  632        |
+      | next:  1552       |
+ 1552 +--------------------+
+      | Block 6   [USED]   |
+      | header:  8          |
+      | data:  63904      |
+      | prev:  1040       |
+      | next:  65464      |
+65464 +--------------------+
+      | Block 7   [FREE]   |
+      | header:  8          |
+      | data:  63         |
+      | prev:  1552       |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 8 blocks, 65248 used, 287 free
+	Got:		: 0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+Test 25	FAILED 0/1 points	freelist first-fit: only last fits
+	Expected	: Strategy: first-fit
+alloc 100: OK id=0 data_ptr=8
+alloc 200: OK id=1 data_ptr=120
+alloc 300: OK id=2 data_ptr=328
+alloc 400: OK id=3 data_ptr=640
+alloc 500: OK id=4 data_ptr=1048
+alloc 63900: OK id=5 data_ptr=1560
+dealloc 0: OK
+dealloc 2: OK
+dealloc 4: OK
+alloc 400: OK id=6 data_ptr=1048
+
+    0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  104        |
+      | prev:  NULL        |
+      | next:  112        |
+  112 +--------------------+
+      | Block 1   [USED]   |
+      | header:  8          |
+      | data:  200        |
+      | prev:  0          |
+      | next:  320        |
+  320 +--------------------+
+      | Block 2   [FREE]   |
+      | header:  8          |
+      | data:  304        |
+      | prev:  112        |
+      | next:  632        |
+  632 +--------------------+
+      | Block 3   [USED]   |
+      | header:  8          |
+      | data:  400        |
+      | prev:  320        |
+      | next:  1040       |
+ 1040 +--------------------+
+      | Block 4   [USED]   |
+      | header:  8          |
+      | data:  400        |
+      | prev:  632        |
+      | next:  1448       |
+ 1448 +--------------------+
+      | Block 5   [FREE]   |
+      | header:  8          |
+      | data:  96         |
+      | prev:  1040       |
+      | next:  1552       |
+ 1552 +--------------------+
+      | Block 6   [USED]   |
+      | header:  8          |
+      | data:  63904      |
+      | prev:  1448       |
+      | next:  65464      |
+65464 +--------------------+
+      | Block 7   [FREE]   |
+      | header:  8          |
+      | data:  63         |
+      | prev:  1552       |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 8 blocks, 64936 used, 599 free
+	Got:		: 0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+Test 26	FAILED 0/1 points	freelist first-fit: exact first fit
+	Expected	: Strategy: first-fit
+alloc 100: OK id=0 data_ptr=8
+alloc 200: OK id=1 data_ptr=120
+alloc 300: OK id=2 data_ptr=328
+alloc 400: OK id=3 data_ptr=640
+alloc 500: OK id=4 data_ptr=1048
+alloc 63900: OK id=5 data_ptr=1560
+dealloc 0: OK
+dealloc 2: OK
+dealloc 4: OK
+alloc 100: OK id=6 data_ptr=8
+
+    0 +--------------------+
+      | Block 0   [USED]   |
+      | header:  8          |
+      | data:  104        |
+      | prev:  NULL        |
+      | next:  112        |
+  112 +--------------------+
+      | Block 1   [USED]   |
+      | header:  8          |
+      | data:  200        |
+      | prev:  0          |
+      | next:  320        |
+  320 +--------------------+
+      | Block 2   [FREE]   |
+      | header:  8          |
+      | data:  304        |
+      | prev:  112        |
+      | next:  632        |
+  632 +--------------------+
+      | Block 3   [USED]   |
+      | header:  8          |
+      | data:  400        |
+      | prev:  320        |
+      | next:  1040       |
+ 1040 +--------------------+
+      | Block 4   [FREE]   |
+      | header:  8          |
+      | data:  504        |
+      | prev:  632        |
+      | next:  1552       |
+ 1552 +--------------------+
+      | Block 5   [USED]   |
+      | header:  8          |
+      | data:  63904      |
+      | prev:  1040       |
+      | next:  65464      |
+65464 +--------------------+
+      | Block 6   [FREE]   |
+      | header:  8          |
+      | data:  63         |
+      | prev:  1552       |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 7 blocks, 64640 used, 895 free
+	Got:		: 0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+Test 27	FAILED 0/1 points	freelist first-fit: no blocks fit
+	Expected	: Strategy: first-fit
+alloc 100: OK id=0 data_ptr=8
+alloc 200: OK id=1 data_ptr=120
+alloc 300: OK id=2 data_ptr=328
+alloc 400: OK id=3 data_ptr=640
+alloc 500: OK id=4 data_ptr=1048
+alloc 63900: OK id=5 data_ptr=1560
+dealloc 0: OK
+dealloc 2: OK
+dealloc 4: OK
+alloc 600: FAILED
+
+    0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  104        |
+      | prev:  NULL        |
+      | next:  112        |
+  112 +--------------------+
+      | Block 1   [USED]   |
+      | header:  8          |
+      | data:  200        |
+      | prev:  0          |
+      | next:  320        |
+  320 +--------------------+
+      | Block 2   [FREE]   |
+      | header:  8          |
+      | data:  304        |
+      | prev:  112        |
+      | next:  632        |
+  632 +--------------------+
+      | Block 3   [USED]   |
+      | header:  8          |
+      | data:  400        |
+      | prev:  320        |
+      | next:  1040       |
+ 1040 +--------------------+
+      | Block 4   [FREE]   |
+      | header:  8          |
+      | data:  504        |
+      | prev:  632        |
+      | next:  1552       |
+ 1552 +--------------------+
+      | Block 5   [USED]   |
+      | header:  8          |
+      | data:  63904      |
+      | prev:  1040       |
+      | next:  65464      |
+65464 +--------------------+
+      | Block 6   [FREE]   |
+      | header:  8          |
+      | data:  63         |
+      | prev:  1552       |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 7 blocks, 64528 used, 1007 free
+	Got:		: 0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+Test 28	FAILED 0/1 points	freelist first-fit: all fit but only first is selected
+	Expected	: Strategy: first-fit
+alloc 100: OK id=0 data_ptr=8
+alloc 200: OK id=1 data_ptr=120
+alloc 300: OK id=2 data_ptr=328
+alloc 400: OK id=3 data_ptr=640
+alloc 500: OK id=4 data_ptr=1048
+alloc 63900: OK id=5 data_ptr=1560
+dealloc 0: OK
+dealloc 2: OK
+alloc 200: OK id=6 data_ptr=328
+
+    0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  104        |
+      | prev:  NULL        |
+      | next:  112        |
+  112 +--------------------+
+      | Block 1   [USED]   |
+      | header:  8          |
+      | data:  200        |
+      | prev:  0          |
+      | next:  320        |
+  320 +--------------------+
+      | Block 2   [USED]   |
+      | header:  8          |
+      | data:  200        |
+      | prev:  112        |
+      | next:  528        |
+  528 +--------------------+
+      | Block 3   [FREE]   |
+      | header:  8          |
+      | data:  96         |
+      | prev:  320        |
+      | next:  632        |
+  632 +--------------------+
+      | Block 4   [USED]   |
+      | header:  8          |
+      | data:  400        |
+      | prev:  528        |
+      | next:  1040       |
+ 1040 +--------------------+
+      | Block 5   [USED]   |
+      | header:  8          |
+      | data:  504        |
+      | prev:  632        |
+      | next:  1552       |
+ 1552 +--------------------+
+      | Block 6   [USED]   |
+      | header:  8          |
+      | data:  63904      |
+      | prev:  1040       |
+      | next:  65464      |
+65464 +--------------------+
+      | Block 7   [FREE]   |
+      | header:  8          |
+      | data:  63         |
+      | prev:  1552       |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 8 blocks, 65248 used, 287 free
+	Got:		: 0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+Test 29	FAILED 0/1 points	freelist first-fit: block in the middle fits
+	Expected	: Strategy: first-fit
+alloc 100: OK id=0 data_ptr=8
+alloc 200: OK id=1 data_ptr=120
+alloc 300: OK id=2 data_ptr=328
+alloc 400: OK id=3 data_ptr=640
+alloc 500: OK id=4 data_ptr=1048
+alloc 63900: OK id=5 data_ptr=1560
+dealloc 0: OK
+dealloc 2: OK
+dealloc 4: OK
+alloc 150: OK id=6 data_ptr=328
+
+    0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  104        |
+      | prev:  NULL        |
+      | next:  112        |
+  112 +--------------------+
+      | Block 1   [USED]   |
+      | header:  8          |
+      | data:  200        |
+      | prev:  0          |
+      | next:  320        |
+  320 +--------------------+
+      | Block 2   [USED]   |
+      | header:  8          |
+      | data:  152        |
+      | prev:  112        |
+      | next:  480        |
+  480 +--------------------+
+      | Block 3   [FREE]   |
+      | header:  8          |
+      | data:  144        |
+      | prev:  320        |
+      | next:  632        |
+  632 +--------------------+
+      | Block 4   [USED]   |
+      | header:  8          |
+      | data:  400        |
+      | prev:  480        |
+      | next:  1040       |
+ 1040 +--------------------+
+      | Block 5   [FREE]   |
+      | header:  8          |
+      | data:  504        |
+      | prev:  632        |
+      | next:  1552       |
+ 1552 +--------------------+
+      | Block 6   [USED]   |
+      | header:  8          |
+      | data:  63904      |
+      | prev:  1040       |
+      | next:  65464      |
+65464 +--------------------+
+      | Block 7   [FREE]   |
+      | header:  8          |
+      | data:  63         |
+      | prev:  1552       |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 8 blocks, 64688 used, 847 free
+	Got:		: 0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+Test 30	FAILED 0/1 points	freelist first-fit: multiple allocations in the middle free block
+	Expected	: Strategy: first-fit
+alloc 10000: OK id=0 data_ptr=8
+alloc 20000: OK id=1 data_ptr=10016
+alloc 30000: OK id=2 data_ptr=30024
+dealloc 1: OK
+alloc 1000: OK id=3 data_ptr=10016
+alloc 2000: OK id=4 data_ptr=11024
+alloc 3000: OK id=5 data_ptr=13032
+
+    0 +--------------------+
+      | Block 0   [USED]   |
+      | header:  8          |
+      | data:  10000      |
+      | prev:  NULL        |
+      | next:  10008      |
+10008 +--------------------+
+      | Block 1   [USED]   |
+      | header:  8          |
+      | data:  1000       |
+      | prev:  0          |
+      | next:  11016      |
+11016 +--------------------+
+      | Block 2   [USED]   |
+      | header:  8          |
+      | data:  2000       |
+      | prev:  10008      |
+      | next:  13024      |
+13024 +--------------------+
+      | Block 3   [USED]   |
+      | header:  8          |
+      | data:  3000       |
+      | prev:  11016      |
+      | next:  16032      |
+16032 +--------------------+
+      | Block 4   [FREE]   |
+      | header:  8          |
+      | data:  13976      |
+      | prev:  13024      |
+      | next:  30016      |
+30016 +--------------------+
+      | Block 5   [USED]   |
+      | header:  8          |
+      | data:  30000      |
+      | prev:  16032      |
+      | next:  60024      |
+60024 +--------------------+
+      | Block 6   [FREE]   |
+      | header:  8          |
+      | data:  5503       |
+      | prev:  30016      |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 7 blocks, 46040 used, 19495 free
+	Got:		: 0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+Test 31	FAILED 0/1 points	freelist best-fit: basic best-fit
+	Expected	: Strategy: best-fit
+alloc 100: OK id=0 data_ptr=8
+alloc 100: OK id=1 data_ptr=120
+alloc 200: OK id=2 data_ptr=232
+alloc 200: OK id=3 data_ptr=440
+alloc 300: OK id=4 data_ptr=648
+alloc 300: OK id=5 data_ptr=960
+alloc 64256: OK id=6 data_ptr=1272
+dealloc 1: OK
+dealloc 3: OK
+dealloc 5: OK
+alloc 80: OK id=7 data_ptr=120
+
+    0 +--------------------+
+      | Block 0   [USED]   |
+      | header:  8          |
+      | data:  104        |
+      | prev:  NULL        |
+      | next:  112        |
+  112 +--------------------+
+      | Block 1   [USED]   |
+      | header:  8          |
+      | data:  80         |
+      | prev:  0          |
+      | next:  200        |
+  200 +--------------------+
+      | Block 2   [FREE]   |
+      | header:  8          |
+      | data:  16         |
+      | prev:  112        |
+      | next:  224        |
+  224 +--------------------+
+      | Block 3   [USED]   |
+      | header:  8          |
+      | data:  200        |
+      | prev:  200        |
+      | next:  432        |
+  432 +--------------------+
+      | Block 4   [FREE]   |
+      | header:  8          |
+      | data:  200        |
+      | prev:  224        |
+      | next:  640        |
+  640 +--------------------+
+      | Block 5   [USED]   |
+      | header:  8          |
+      | data:  304        |
+      | prev:  432        |
+      | next:  952        |
+  952 +--------------------+
+      | Block 6   [FREE]   |
+      | header:  8          |
+      | data:  304        |
+      | prev:  640        |
+      | next:  1264       |
+ 1264 +--------------------+
+      | Block 7   [USED]   |
+      | header:  8          |
+      | data:  64263      |
+      | prev:  952        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 8 blocks, 64991 used, 544 free
+	Got:		: 0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+Test 32	FAILED 0/1 points	freelist best-fit: exact fit
+Test 33	FAILED 0/1 points	freelist best-fit: at free-list end
+Test 34	FAILED 0/1 points	freelist best-fit: at free-list start
+Test 35	FAILED 0/1 points	freelist best-fit: in the middle of the free-list
+Test 36	FAILED 0/1 points	freelist best-fit: all blocks the same size
+Test 37	FAILED 0/1 points	freelist best-fit: only one block fits
+Test 38	FAILED 0/1 points	freelist best-fit: single block in the list
+Test 39	FAILED 0/1 points	freelist best-fit: no block fits
+Test 40	FAILED 0/1 points	freelist best-fit: fragmentation
+Test 41	FAILED 0/1 points	freelist worst-fit: basic worst-fit
+	Expected	: Strategy: worst-fit
+alloc 100: OK id=0 data_ptr=8
+alloc 100: OK id=1 data_ptr=120
+alloc 200: OK id=2 data_ptr=232
+alloc 200: OK id=3 data_ptr=440
+alloc 300: OK id=4 data_ptr=648
+alloc 300: OK id=5 data_ptr=960
+dealloc 1: OK
+dealloc 3: OK
+dealloc 5: OK
+alloc 80: OK id=6 data_ptr=960
+
+    0 +--------------------+
+      | Block 0   [USED]   |
+      | header:  8          |
+      | data:  104        |
+      | prev:  NULL        |
+      | next:  112        |
+  112 +--------------------+
+      | Block 1   [FREE]   |
+      | header:  8          |
+      | data:  104        |
+      | prev:  0          |
+      | next:  224        |
+  224 +--------------------+
+      | Block 2   [USED]   |
+      | header:  8          |
+      | data:  200        |
+      | prev:  112        |
+      | next:  432        |
+  432 +--------------------+
+      | Block 3   [FREE]   |
+      | header:  8          |
+      | data:  200        |
+      | prev:  224        |
+      | next:  640        |
+  640 +--------------------+
+      | Block 4   [USED]   |
+      | header:  8          |
+      | data:  304        |
+      | prev:  432        |
+      | next:  952        |
+  952 +--------------------+
+      | Block 5   [USED]   |
+      | header:  8          |
+      | data:  80         |
+      | prev:  640        |
+      | next:  1040       |
+ 1040 +--------------------+
+      | Block 6   [FREE]   |
+      | header:  8          |
+      | data:  64487      |
+      | prev:  952        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 7 blocks, 720 used, 64815 free
+	Got:		: 0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  65527      |
+      | prev:  NULL        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 1 blocks, 0 used, 65535 free
+Test 42	FAILED 0/1 points	freelist worst-fit: only exact fit available
+Test 43	FAILED 0/1 points	freelist worst-fit: at free-list end
+Test 44	FAILED 0/1 points	freelist worst-fit: at free-list start
+Test 45	FAILED 0/1 points	freelist worst-fit: in the middle of the free-list
+Test 46	FAILED 0/1 points	freelist worst-fit: all blocks the same size
+Test 47	FAILED 0/1 points	freelist worst-fit: only one block fits
+Test 48	FAILED 0/1 points	freelist worst-fit: single block in the list
+Test 49	FAILED 0/1 points	freelist worst-fit: no block fits
+Test 50	FAILED 0/1 points	freelist worst-fit: fragmentation
+Test 51	FAILED 0/4 points	freelist first-fit: stress-test
+Test 52	FAILED 0/4 points	freelist worst-fit: stress-test
+Test 53	FAILED 0/4 points	freelist best-fit: stress-test
+Test 54	FAILED 0/3 points	Secret test
+
+==================================================
+GRADING SUMMARY
+==================================================
+Total Score: 4/80 (4%)
