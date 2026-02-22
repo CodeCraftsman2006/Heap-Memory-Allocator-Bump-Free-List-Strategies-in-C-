@@ -53,9 +53,9 @@ void process_file(FILE *fp) {
 
             if (cur + aligned <= MEMORY_SIZE) {
                 cur += aligned;
-                printf("alloc %zu: OK ptr=%zu\n", num, cur);
+                printf("alloc %zu: OK ptr=%zu\n", aligned, cur);
             } else {
-                printf("alloc %zu: FAILED ptr=%zu\n", num, cur);
+                printf("alloc %zu: FAILED ptr=%zu\n", aligned, cur);
             }
 
         } else if (strcmp(cmd, "dealloc") == 0) {
