@@ -46,16 +46,20 @@ void process_file(FILE *fp) {
 
     while (fscanf(fp, "%s", cmd) != EOF) {
 
-        if (strcmp(cmd, "allocate") == 0) {
+        if (strcmp(cmd, "alloc") == 0) {
             fscanf(fp, "%zu", &num);
-            num = align8(num);
+            size_t aligned = align8(num);
 
-            if (cur + num <= MEMORY_SIZE) {
-                cur += num;
+            if (cur + aligned <= MEMORY_SIZE) {
+                cur += aligned;
+                printf("alloc %zu: OK ptr=%zu\n", num, cur);
+            } else {
+                printf("alloc %zu: FAILED ptr=%zu\n", num, cur);
             }
 
-        } else if (strcmp(cmd, "deallocate") == 0) {
+        } else if (strcmp(cmd, "dealloc") == 0) {
             cur = 0;
+            printf("dealloc: OK\n");
 
         } else if (strcmp(cmd, "mmap") == 0) {
             mmap(cur, MEMORY_SIZE);
@@ -79,3 +83,4 @@ int main(int argc, char *argv[]) {
 
     return 0;
 }
+

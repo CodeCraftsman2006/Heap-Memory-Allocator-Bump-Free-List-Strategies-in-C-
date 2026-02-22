@@ -109,6 +109,7 @@ void usage() {
 uint16_t align8(uint16_t n) {
     return (n + 7) & ~7;
 }
+
 //selecting block()
 uint16_t select_block(uint16_t needed, char strategy) {
 
@@ -204,36 +205,46 @@ void coalesce(uint16_t addr) {
 //allocate() block:
 void allocate(uint16_t size, char strategy) {
 
+    uint16_t original_size = size;
     size = align8(size);
     uint16_t needed = size + HEADER_SIZE;
 
     uint16_t addr = select_block(needed, strategy);
 
-    if (addr == NULL_PTR)
+    if (addr == NULL_PTR) {
+        printf("alloc %u: FAILED\n", original_size);
         return;
+    }
 
     split_block(addr, needed);
 
     header_t *h = get_header(addr);
     h->used = 1;
 
+    uint16_t data_ptr = addr + HEADER_SIZE;
+    printf("alloc %u: OK id=%u data_ptr=%u\n", original_size, alloc_count, data_ptr);
     alloc_table[alloc_count++] = addr;
 }
 
 //deallocate() block:
 void deallocate(uint16_t id) {
 
-    if (id >= alloc_count)
+    if (id >= alloc_count) {
+        printf("dealloc %u: FAILED\n", id);
         return;
+    }
 
     uint16_t addr = alloc_table[id];
     header_t *h = get_header(addr);
 
-    if (!h->used)
+    if (!h->used) {
+        printf("dealloc %u: FAILED\n", id);
         return;
+    }
 
     h->used = 0;
     coalesce(addr);
+    printf("dealloc %u: OK\n", id);
 }
 
 //process_file() block:
@@ -245,11 +256,11 @@ void process_file(FILE *fp, char strategy) {
 
     while (fscanf(fp, "%s", cmd) != EOF) {
 
-        if (strcmp(cmd, "allocate") == 0) {
+        if (strcmp(cmd, "alloc") == 0) {
             fscanf(fp, "%hu", &num);
             allocate(num, strategy);
 
-        } else if (strcmp(cmd, "deallocate") == 0) {
+        } else if (strcmp(cmd, "dealloc") == 0) {
             fscanf(fp, "%hu", &num);
             deallocate(num);
 
@@ -264,19 +275,22 @@ int main(int argc, char *argv[]) {
     char strategy = 'f';
     char *file = NULL;
 
-    if (argc == 2) {
-        file = argv[1];
+    for (int i = 1; i < argc; i++) {
+        if (strcmp(argv[i], "-b") == 0) strategy = 'b';
+        else if (strcmp(argv[i], "-w") == 0) strategy = 'w';
+        else if (strcmp(argv[i], "-f") == 0) strategy = 'f';
+        else if (strcmp(argv[i], "-h") == 0) { usage(); return 0; }
+        else file = argv[i];
     }
-    else if (argc == 3) {
-        if (strcmp(argv[1], "-b") == 0) strategy = 'b';
-        else if (strcmp(argv[1], "-w") == 0) strategy = 'w';
-        else strategy = 'f';
-        file = argv[2];
-    }
-    else {
+
+    if (!file) {
         usage();
         return 1;
     }
+
+    if (strategy == 'f') printf("Strategy: first-fit\n");
+    else if (strategy == 'b') printf("Strategy: best-fit\n");
+    else if (strategy == 'w') printf("Strategy: worst-fit\n");
 
     FILE *fp = fopen(file, "r");
     if (!fp) return 1;
@@ -293,8 +307,3 @@ int main(int argc, char *argv[]) {
     fclose(fp);
     return 0;
 }
-
-
-
-
-
