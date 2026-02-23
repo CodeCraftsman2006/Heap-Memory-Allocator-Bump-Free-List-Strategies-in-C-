@@ -53,14 +53,18 @@ void process_file(FILE *fp) {
 
             if (cur + aligned <= MEMORY_SIZE) {
                 cur += aligned;
-                printf("alloc %zu: OK ptr=%zu\n", aligned, cur);
+                printf("alloc %zu: OK ptr=%zu\n", num, cur);
             } else {
-                printf("alloc %zu: FAILED ptr=%zu\n", aligned, cur);
+                printf("alloc %zu: FAILED ptr=%zu\n", num, cur);
             }
 
         } else if (strcmp(cmd, "dealloc") == 0) {
-            cur = 0;
-            printf("dealloc: OK\n");
+            if (cur == 0) {
+                printf("dealloc: FAILED\n");
+            } else {
+                cur = 0;
+                printf("dealloc: OK\n");
+            }
 
         } else if (strcmp(cmd, "mmap") == 0) {
             mmap(cur, MEMORY_SIZE);
