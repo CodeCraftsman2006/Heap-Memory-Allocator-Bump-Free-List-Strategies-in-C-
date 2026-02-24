@@ -50,22 +50,22 @@ void process_file(FILE *fp) {
             fscanf(fp, "%lld", &num);
 
             if (num < 0 || (size_t)num > MEMORY_SIZE) {
-                printf("alloc %lld: FAILED ptr=%zu\n", num, cur);
+                printf("%s %lld: FAILED ptr=%zu\n", cmd, num, cur);
             } else {
                 size_t aligned = align8((size_t)num);
                 if (aligned < 8) aligned = 8;
 
                 if (cur + aligned > MEMORY_SIZE) {
-                    printf("alloc %lld: FAILED ptr=%zu\n", num, cur);
+                    printf("%s %lld: FAILED ptr=%zu\n", cmd, num, cur);
                 } else {
                     cur += aligned;
-                    printf("alloc %lld: OK ptr=%zu\n", num, cur);
+                    printf("%s %lld: OK ptr=%zu\n", cmd, num, cur);
                 }
             }
 
         } else if (strcmp(cmd, "dealloc") == 0 || strcmp(cmd, "deallocate") == 0) {
             cur = 0;
-            printf("dealloc: OK\n");
+            printf("%s: OK\n", cmd);
 
         } else if (strcmp(cmd, "mmap") == 0) {
             mmap(cur, MEMORY_SIZE);
