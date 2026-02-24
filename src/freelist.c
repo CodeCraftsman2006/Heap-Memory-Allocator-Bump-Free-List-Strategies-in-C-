@@ -18,8 +18,9 @@ typedef struct {
     uint16_t used;
 } header_t;
 
-uint16_t alloc_table[10000];
-uint16_t alloc_count = 0;
+uint16_t *alloc_table = NULL;
+uint32_t alloc_count = 0;
+uint32_t alloc_capacity = 0;
 
 header_t *get_header(uint16_t addr) {
     return (header_t *)(memory + addr);
@@ -224,11 +225,16 @@ void allocate(uint16_t size, char strategy) {
 
     uint16_t data_ptr = addr + HEADER_SIZE;
     printf("alloc %u: OK id=%u data_ptr=%u\n", original_size, alloc_count, data_ptr);
+
+    if (alloc_count >= alloc_capacity) {
+        alloc_capacity = alloc_capacity == 0 ? 64 : alloc_capacity * 2;
+        alloc_table = realloc(alloc_table, alloc_capacity * sizeof(uint16_t));
+    }
     alloc_table[alloc_count++] = addr;
 }
 
 //deallocate() block:
-void deallocate(uint16_t id) {
+void deallocate(uint32_t id) {
 
     if (id >= alloc_count) {
         printf("dealloc %u: FAILED\n", id);
@@ -253,16 +259,16 @@ void deallocate(uint16_t id) {
 
 void process_file(FILE *fp, char strategy) {
     char cmd[20];
-    uint16_t num;
+    uint32_t num;
 
     while (fscanf(fp, "%s", cmd) != EOF) {
 
         if (strcmp(cmd, "alloc") == 0) {
-            fscanf(fp, "%hu", &num);
-            allocate(num, strategy);
+            fscanf(fp, "%u", &num);
+            allocate((uint16_t)num, strategy);
 
         } else if (strcmp(cmd, "dealloc") == 0) {
-            fscanf(fp, "%hu", &num);
+            fscanf(fp, "%u", &num);
             deallocate(num);
 
         } else if (strcmp(cmd, "mmap") == 0) {
