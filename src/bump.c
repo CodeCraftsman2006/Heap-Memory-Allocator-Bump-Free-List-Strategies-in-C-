@@ -42,22 +42,25 @@ size_t align8(size_t n) {
 void process_file(FILE *fp) {
     size_t cur = 0;
     char cmd[64];
-    size_t num;
+    long long num;
 
     while (fscanf(fp, "%s", cmd) != EOF) {
 
-        //changed this
         if (strcmp(cmd, "alloc") == 0 || strcmp(cmd, "allocate") == 0) {
-            fscanf(fp, "%zu", &num);
-            //made this increase the memory size so it can wrap around
-            size_t aligned = (num > MEMORY_SIZE) ? MEMORY_SIZE + 1 : align8(num);
-            if (aligned < 8) aligned = 8;
+            fscanf(fp, "%lld", &num);
 
-            if (aligned > MEMORY_SIZE || cur + aligned > MEMORY_SIZE) {
-                printf("alloc %zu: FAILED ptr=%zu\n", num, cur);
+            if (num < 0 || (size_t)num > MEMORY_SIZE) {
+                printf("alloc %lld: FAILED ptr=%zu\n", num, cur);
             } else {
-                cur += aligned;
-                printf("alloc %zu: OK ptr=%zu\n", num, cur);
+                size_t aligned = align8((size_t)num);
+                if (aligned < 8) aligned = 8;
+
+                if (cur + aligned > MEMORY_SIZE) {
+                    printf("alloc %lld: FAILED ptr=%zu\n", num, cur);
+                } else {
+                    cur += aligned;
+                    printf("alloc %lld: OK ptr=%zu\n", num, cur);
+                }
             }
 
         } else if (strcmp(cmd, "dealloc") == 0 || strcmp(cmd, "deallocate") == 0) {
