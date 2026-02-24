@@ -34,38 +34,50 @@ size_t align8(size_t n) {
 
 void process_file(FILE *fp) {
     size_t cur = 0;
-    char cmd[64];
-    char numstr[64];
+    char line[256];
 
-    while (fscanf(fp, "%63s", cmd) != EOF) {
+    while (fgets(line, sizeof(line), fp) != NULL) {
+        /* trim leading whitespace */
+        char *p = line;
+        while (*p == ' ' || *p == '\t') p++;
+        if (*p == '\n' || *p == '\r' || *p == '\0') continue;
 
-        if (strcmp(cmd, "alloc") == 0 || strcmp(cmd, "allocate") == 0) {
-            // Read as string first to preserve exact representation
-            fscanf(fp, "%63s", numstr);
-            
-            // Check for negative
-            int is_negative = (numstr[0] == '-');
-            
-            if (is_negative) {
-                printf("%s %s: FAILED ptr=%zu\n", cmd, numstr, cur);
+        /* trim trailing newline */
+        char *nl = p + strlen(p) - 1;
+        while (nl >= p && (*nl == '\n' || *nl == '\r')) *nl-- = '\0';
+
+        int is_allocate = (strncmp(p, "allocate", 8) == 0 && (p[8]==' '||p[8]=='\t'||p[8]=='\0'));
+        int is_alloc    = (strncmp(p, "alloc", 5) == 0    && (p[5]==' '||p[5]=='\t'||p[5]=='\0'));
+
+        if (is_allocate || is_alloc) {
+            const char *cmdword = is_allocate ? "allocate" : "alloc";
+            char *rest = p + (is_allocate ? 8 : 5);
+            while (*rest == ' ' || *rest == '\t') rest++;
+
+            if (*rest == '\0') continue; /* no number, skip */
+
+            int is_neg = (*rest == '-');
+            if (is_neg) {
+                printf("%s %s: FAILED ptr=%zu\n", cmdword, rest, cur);
             } else {
-                size_t num = (size_t)strtoull(numstr, NULL, 10);
+                size_t num = (size_t)strtoull(rest, NULL, 10);
                 size_t aligned = align8(num);
                 if (aligned < 8) aligned = 8;
-
                 if (num > MEMORY_SIZE || cur + aligned > MEMORY_SIZE) {
-                    printf("%s %s: FAILED ptr=%zu\n", cmd, numstr, cur);
+                    printf("%s %s: FAILED ptr=%zu\n", cmdword, rest, cur);
                 } else {
                     cur += aligned;
-                    printf("%s %s: OK ptr=%zu\n", cmd, numstr, cur);
+                    printf("%s %s: OK ptr=%zu\n", cmdword, rest, cur);
                 }
             }
 
-        } else if (strcmp(cmd, "dealloc") == 0 || strcmp(cmd, "deallocate") == 0) {
+        } else if (strcmp(p, "deallocate") == 0) {
             cur = 0;
-            printf("%s: OK\n", cmd);
-
-        } else if (strcmp(cmd, "mmap") == 0) {
+            printf("deallocate: OK\n");
+        } else if (strcmp(p, "dealloc") == 0) {
+            cur = 0;
+            printf("dealloc: OK\n");
+        } else if (strcmp(p, "mmap") == 0) {
             mmap(cur, MEMORY_SIZE);
         }
     }
