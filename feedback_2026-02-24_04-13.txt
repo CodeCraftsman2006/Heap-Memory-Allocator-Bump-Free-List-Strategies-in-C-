@@ -1,0 +1,67 @@
+==================================================
+AUTOGRADER REPORT
+==================================================
+Student ID: rajvansh
+Assignment: A2
+
+Test 1	PASSED 2/2 points	bump: empty input
+Test 2	PASSED 2/2 points	bump: one allocation size of the array
+Test 3	PASSED 2/2 points	bump: only deallocation
+Test 4	PASSED 2/2 points	bump: failed allocation
+Test 5	FAILED 0/2 points	bump: stress test
+Test 6	PASSED 1/1 points	freelist: empty input
+Test 7	PASSED 1/1 points	freelist: no input
+	ERROR OUTPUT: 
+Test 8	PASSED 1/1 points	freelist: invalid strategy option
+	ERROR OUTPUT: 
+Test 9	PASSED 1/1 points	freelist: strategy option after the input file
+Test 10	PASSED 1/1 points	freelist first-fit: single allocation
+Test 11	PASSED 1/1 points	freelist first-fit: multiple allocations
+Test 12	PASSED 1/1 points	freelist first-fit: 0 allocation
+Test 13	PASSED 1/1 points	freelist first-fit: allocate exactly available size
+Test 14	PASSED 1/1 points	freelist first-fit: fill heap then allocate more
+Test 15	PASSED 1/1 points	freelist first-fit: allocate then free
+Test 16	PASSED 1/1 points	freelist first-fit: free non-existent pointer
+Test 17	PASSED 1/1 points	freelist first-fit: free same pointer twice
+Test 18	PASSED 1/1 points	freelist first-fit: free in allocation order
+Test 19	PASSED 1/1 points	freelist first-fit: free in reverse order
+Test 20	PASSED 1/1 points	freelist first-fit: free in random order
+Test 21	PASSED 1/1 points	freelist first-fit: free odd then even
+Test 22	PASSED 1/1 points	freelist: no splitting if remainder too small
+Test 23	PASSED 1/1 points	freelist first-fit: first block fits
+Test 24	PASSED 1/1 points	freelist first-fit: first block too small
+Test 25	PASSED 1/1 points	freelist first-fit: only last fits
+Test 26	PASSED 1/1 points	freelist first-fit: exact first fit
+Test 27	PASSED 1/1 points	freelist first-fit: no blocks fit
+Test 28	PASSED 1/1 points	freelist first-fit: all fit but only first is selected
+Test 29	PASSED 1/1 points	freelist first-fit: block in the middle fits
+Test 30	PASSED 1/1 points	freelist first-fit: multiple allocations in the middle free block
+Test 31	PASSED 1/1 points	freelist best-fit: basic best-fit
+Test 32	PASSED 1/1 points	freelist best-fit: exact fit
+Test 33	PASSED 1/1 points	freelist best-fit: at free-list end
+Test 34	PASSED 1/1 points	freelist best-fit: at free-list start
+Test 35	PASSED 1/1 points	freelist best-fit: in the middle of the free-list
+Test 36	PASSED 1/1 points	freelist best-fit: all blocks the same size
+Test 37	PASSED 1/1 points	freelist best-fit: only one block fits
+Test 38	PASSED 1/1 points	freelist best-fit: single block in the list
+Test 39	PASSED 1/1 points	freelist best-fit: no block fits
+Test 40	PASSED 1/1 points	freelist best-fit: fragmentation
+Test 41	PASSED 1/1 points	freelist worst-fit: basic worst-fit
+Test 42	PASSED 1/1 points	freelist worst-fit: only exact fit available
+Test 43	PASSED 1/1 points	freelist worst-fit: at free-list end
+Test 44	PASSED 1/1 points	freelist worst-fit: at free-list start
+Test 45	PASSED 1/1 points	freelist worst-fit: in the middle of the free-list
+Test 46	PASSED 1/1 points	freelist worst-fit: all blocks the same size
+Test 47	PASSED 1/1 points	freelist worst-fit: only one block fits
+Test 48	PASSED 1/1 points	freelist worst-fit: single block in the list
+Test 49	PASSED 1/1 points	freelist worst-fit: no block fits
+Test 50	PASSED 1/1 points	freelist worst-fit: fragmentation
+Test 51	PASSED 4/4 points	freelist first-fit: stress-test
+Test 52	PASSED 4/4 points	freelist worst-fit: stress-test
+Test 53	PASSED 4/4 points	freelist best-fit: stress-test
+Test 54	PASSED 3/3 points	Secret test
+
+==================================================
+GRADING SUMMARY
+==================================================
+Total Score: 68/80 (68%)
