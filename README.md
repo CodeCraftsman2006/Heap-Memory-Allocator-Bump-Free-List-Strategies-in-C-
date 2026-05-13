@@ -1,7 +1,6 @@
-# CIS*3110 A2 Memory Allocation
+## Memory Allocation
 
 ### Full Name: Rajvansh Sandhu
-### Student ID: 1353812
 
 ## Overview
 
